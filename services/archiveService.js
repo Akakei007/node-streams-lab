@@ -43,7 +43,9 @@ async function sendArchive(req, res, filesDir, requestedFiles) {
     ''
   ].join('\n');
   archive.append(manifest, { name: 'manifest.txt' });
-  await pipeline(archive, res);
+  const streamed = pipeline(archive, res);
+  await archive.finalize();
+  await streamed;
   completed = true;
 }
 
